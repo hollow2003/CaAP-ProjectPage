@@ -199,11 +199,22 @@ footer{padding:36px 0 48px;color:var(--quiet);font:14px/1.5 "Source Sans 3",syst
         <figcaption><b>Ablation.</b> 30 tasks, seeds 1&ndash;10, one-shot versus multi-turn.</figcaption>
       </figure>
     </div>
-    <p class="note sans">All methods in these figures use DeepSeek-V4.1-Flash-1017.</p>
+    <p class="note sans">All methods in the bar charts use DeepSeek-V4.1-Flash-1017.</p>
+  </section>
+
+  <section id="rollouts">
+    <h2><span class="num">3</span>Example rollouts</h2>
+    <p>Zero-shot trials with empty memory: the program is written by the language model at test time, with no task-specific training or demonstrations.</p>
+    <div class="two">
+      <figure><video src="static/videos/libero_object_p_task09.mp4" controls muted playsinline loop preload="metadata"></video><figcaption><b>LIBERO-PRO, Object-P task 9.</b> <i>Pick up the orange juice and place it in the basket.</i></figcaption></figure>
+      <figure><video src="static/videos/libero_goal_p_task07.mp4" controls muted playsinline loop preload="metadata"></video><figcaption><b>LIBERO-PRO, Goal-P task 7.</b> <i>Turn on the stove.</i></figcaption></figure>
+      <figure><video src="static/videos/robosuite_two_arm_handover.mp4" controls muted playsinline loop preload="metadata"></video><figcaption><b>CaP-Bench (Robosuite), Two-Arm Handover.</b> <i>One arm picks up the hammer and hands it over; the other arm grasps it by the handle.</i></figcaption></figure>
+      <figure><video src="static/videos/robosuite_cube_restack.mp4" controls muted playsinline loop preload="metadata"></video><figcaption><b>CaP-Bench (Robosuite), Cube Restack.</b> <i>Place the red cube on top of the green cube.</i></figcaption></figure>
+    </div>
   </section>
 
   <section id="case">
-    <h2><span class="num">3</span>A trial, turn by turn</h2>
+    <h2><span class="num">4</span>A trial, turn by turn</h2>
     <p>Goal-P task 8, <i>put the bowl on the plate</i>, zero-shot with empty memory. Every grasp attempt is wrapped in a capture window and followed by a check on the gripper width. When a check fails, the block hands off before lifting, the bowl is not disturbed, and the next turn changes only the grasp. The trial succeeds after 9 agent turns.</p>
     <div class="two">
       <figure><video src="static/videos/sim_case_main.mp4" controls muted playsinline loop preload="metadata"></video><figcaption><b>Main camera.</b></figcaption></figure>
@@ -216,7 +227,7 @@ footer{padding:36px 0 48px;color:var(--quiet);font:14px/1.5 "Source Sans 3",syst
   </section>
 
   <section id="real">
-    <h2><span class="num">4</span>Real robot</h2>
+    <h2><span class="num">5</span>Real robot</h2>
     <p>On a bimanual mobile manipulator, the task instruction is obtained from a human demonstration video: pour oil before adding seasoning. Online execution forms a program; after freezing, the same program completes the ordered task without further model calls, despite rearranged objects and additional distractors.</p>
     <figure>
       <img src="static/images/fig_real_robot_process_v3.png" alt="Real-robot multi-stage pouring">
@@ -233,7 +244,7 @@ footer{padding:36px 0 48px;color:var(--quiet);font:14px/1.5 "Source Sans 3",syst
   </section>
 
   <section id="bibtex">
-    <h2><span class="num">5</span>BibTeX</h2>
+    <h2><span class="num">6</span>BibTeX</h2>
 <pre>@article{caap2026,
   title   = {CaAP: Code as Adaptive Policies for Cold-Start Robot Manipulation},
   author  = {Huang, Pianran and Liu, Ziyi and Luo, Zhaoxin and Tan, Qichen and
