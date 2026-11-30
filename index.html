@@ -85,6 +85,27 @@ tbody tr:last-child td{border-bottom:0}
 .figrow figcaption{font-size:14px;line-height:1.45;margin-top:8px}
 @media (max-width:760px){.figrow{flex-direction:column}.figrow .panel{flex:none}}
 pre{background:var(--fill);border-radius:10px;padding:16px;overflow-x:auto;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0}
+.rollout-open,.rollout-close,.rollout-turns button{font:600 14px/1.4 "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+.rollout-open{display:block;margin-top:8px;padding:5px 11px;color:var(--link);background:transparent;border:1px solid var(--rule);border-radius:6px}
+.rollout-open:hover,.rollout-close:hover,.rollout-turns button:hover{background:var(--fill)}
+.rollout-dialog{width:min(1060px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:20px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:12px}
+.rollout-dialog::backdrop{background:#0b1220aa}
+.rollout-dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.rollout-dialog-header h2{margin:0;font-size:23px}
+.rollout-close,.rollout-turns button{padding:5px 9px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px}
+.rollout-turns{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.rollout-turns button[aria-pressed="true"]{color:var(--bg);background:var(--link);border-color:var(--link)}
+.rollout-turn{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;align-items:start}
+.rollout-turn video{width:100%;max-height:min(28rem,55vh);background:#000;border-radius:8px}
+.rollout-turn pre{max-height:min(28rem,55vh);overflow:auto}
+.rollout-turn code{font:inherit}
+.rollout-no-video{background:var(--fill);border-radius:8px;padding:12px;margin:0}
+@media (max-width:700px){
+  .rollout-dialog{padding:14px}
+  .rollout-turn{grid-template-columns:minmax(0,1fr)}
+  .rollout-turn video{max-height:30vh}
+  .rollout-turn pre{max-height:36vh}
+}
 footer{padding:36px 0 48px;color:var(--quiet);font:14px/1.5 "Source Sans 3",system-ui,sans-serif}
 @media (max-width:760px){
   body{font-size:16px}
@@ -206,10 +227,34 @@ footer{padding:36px 0 48px;color:var(--quiet);font:14px/1.5 "Source Sans 3",syst
     <h2><span class="num">3</span>Example rollouts</h2>
     <p>Zero-shot trials with empty memory: the program is written by the language model at test time, with no task-specific training or demonstrations.</p>
     <div class="two">
-      <figure><video src="static/videos/libero_object_p_task09.mp4" controls muted playsinline loop preload="metadata"></video><figcaption><b>LIBERO-PRO, Object-P task 9.</b> <i>Pick up the orange juice and place it in the basket.</i></figcaption></figure>
-      <figure><video src="static/videos/libero_goal_p_task07.mp4" controls muted playsinline loop preload="metadata"></video><figcaption><b>LIBERO-PRO, Goal-P task 7.</b> <i>Turn on the stove.</i></figcaption></figure>
-      <figure><video src="static/videos/robosuite_two_arm_handover.mp4" controls muted playsinline loop preload="metadata"></video><figcaption><b>CaP-Bench (Robosuite), Two-Arm Handover.</b> <i>One arm picks up the hammer and hands it over; the other arm grasps it by the handle.</i></figcaption></figure>
-      <figure><video src="static/videos/robosuite_cube_restack.mp4" controls muted playsinline loop preload="metadata"></video><figcaption><b>CaP-Bench (Robosuite), Cube Restack.</b> <i>Place the red cube on top of the green cube.</i></figcaption></figure>
+      <figure>
+        <video src="static/videos/libero_object_p_task09.mp4" controls muted playsinline loop preload="metadata"></video>
+        <figcaption>
+          <b>LIBERO-PRO, Object-P task 9.</b> <i>Pick up the orange juice and place it in the basket.</i>
+          <button type="button" class="rollout-open" aria-haspopup="dialog" data-rollout="libero_object_p_task09">View details</button>
+        </figcaption>
+      </figure>
+      <figure>
+        <video src="static/videos/libero_goal_p_task07.mp4" controls muted playsinline loop preload="metadata"></video>
+        <figcaption>
+          <b>LIBERO-PRO, Goal-P task 7.</b> <i>Turn on the stove.</i>
+          <button type="button" class="rollout-open" aria-haspopup="dialog" data-rollout="libero_goal_p_task07">View details</button>
+        </figcaption>
+      </figure>
+      <figure>
+        <video src="static/videos/robosuite_two_arm_handover.mp4" controls muted playsinline loop preload="metadata"></video>
+        <figcaption>
+          <b>CaP-Bench (Robosuite), Two-Arm Handover.</b> <i>One arm picks up the hammer and hands it over; the other arm grasps it by the handle.</i>
+          <button type="button" class="rollout-open" aria-haspopup="dialog" data-rollout="robosuite_two_arm_handover">View details</button>
+        </figcaption>
+      </figure>
+      <figure>
+        <video src="static/videos/robosuite_cube_restack.mp4" controls muted playsinline loop preload="metadata"></video>
+        <figcaption>
+          <b>CaP-Bench (Robosuite), Cube Restack.</b> <i>Place the red cube on top of the green cube.</i>
+          <button type="button" class="rollout-open" aria-haspopup="dialog" data-rollout="robosuite_cube_restack">View details</button>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -259,5 +304,69 @@ footer{padding:36px 0 48px;color:var(--quiet);font:14px/1.5 "Source Sans 3",syst
   <div class="rule"></div>
   CaAP project page. Figures and numbers are from the paper.
 </footer>
+<dialog class="rollout-dialog" aria-labelledby="rollout-title">
+  <div class="rollout-dialog-header">
+    <h2 id="rollout-title"></h2>
+    <form method="dialog"><button class="rollout-close" autofocus>Close</button></form>
+  </div>
+  <div class="rollout-turns" role="group" aria-label="Trial turns"></div>
+  <div class="rollout-turn">
+    <div>
+      <video controls muted playsinline loop preload="metadata" hidden></video>
+      <p class="rollout-no-video note sans" hidden>No motion recorded for this turn.</p>
+    </div>
+    <pre tabindex="0" aria-label="Generated Python"><code></code></pre>
+  </div>
+</dialog>
+<script src="static/code/rollouts.js"></script>
+<script>
+const rolloutDialog = document.querySelector(".rollout-dialog");
+const rolloutTurns = rolloutDialog.querySelector(".rollout-turns");
+const rolloutVideo = rolloutDialog.querySelector("video");
+const rolloutNoVideo = rolloutDialog.querySelector(".rollout-no-video");
+const rolloutCode = rolloutDialog.querySelector("code");
+
+function selectRolloutTurn(turn, button) {
+  for (const tab of rolloutTurns.children) {
+    tab.setAttribute("aria-pressed", tab === button);
+  }
+  rolloutCode.textContent = turn.code;
+  rolloutCode.parentElement.scrollTo(0, 0);
+  rolloutVideo.hidden = !turn.video;
+  rolloutNoVideo.hidden = !!turn.video;
+  if (turn.video) {
+    rolloutVideo.src = turn.video;
+    rolloutVideo.setAttribute("aria-label", button.textContent + " recording");
+  } else {
+    rolloutVideo.removeAttribute("src");
+  }
+  rolloutVideo.load();
+}
+
+for (const opener of document.querySelectorAll(".rollout-open")) {
+  opener.addEventListener("click", () => {
+    const turns = caapRollouts[opener.dataset.rollout];
+    rolloutDialog.querySelector("h2").textContent =
+      opener.closest("figcaption").querySelector("b").textContent.replace(/\.$/, "");
+    const buttons = turns.map((turn, i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Turn " + (i + 1);
+      button.addEventListener("click", () => selectRolloutTurn(turn, button));
+      return button;
+    });
+    rolloutTurns.replaceChildren(...buttons);
+    const firstRecorded = turns.findIndex(turn => turn.video);
+    const initial = firstRecorded < 0 ? 0 : firstRecorded;
+    selectRolloutTurn(turns[initial], buttons[initial]);
+    rolloutDialog.showModal();
+  });
+}
+rolloutDialog.addEventListener("close", () => {
+  rolloutVideo.removeAttribute("src");
+  rolloutVideo.load();
+  rolloutCode.textContent = "";
+});
+</script>
 </body>
 </html>
